@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NileValue AI - Egypt Real Estate Analytics & Predictive Valuation</title>
+    <meta name="description" content="An advanced predictive analytics and AI-powered valuation engine for Egypt's real estate market, built on a state-of-the-art scikit-learn machine learning pipeline.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glass-bg-container">
+        <div class="glowing-orb orb-1"></div>
+        <div class="glowing-orb orb-2"></div>
+        <div class="glowing-orb orb-3"></div>
+    </div>
+
+    <header class="app-header">
+        <div class="header-logo">
+            <i data-lucide="home" class="logo-icon"></i>
+            <span class="logo-text">NileValue <span class="accent-text">AI</span></span>
+        </div>
+        <div class="header-badge">
+            <span class="status-dot"></span>
+            <span>Production ML Pipeline Active</span>
+        </div>
+    </header>
+
+    <main class="app-main-container">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">Egypt Real Estate <span class="gradient-text">Predictive Analytics</span></h1>
+            <p class="hero-subtitle">Evaluate, analyze, and predict property values across Egypt with our self-contained scikit-learn machine learning pipeline, trained on thousands of active listings.</p>
+        </section>
+
+        <!-- Stats Grid -->
+        <section class="stats-overview-grid">
+            <div class="stat-card glass-card">
+                <div class="stat-header">
+                    <span class="stat-label">Total Active Listings</span>
+                    <i data-lucide="database" class="stat-icon icon-blue"></i>
+                </div>
+                <div class="stat-value" id="stat-total">-</div>
+                <div class="stat-trend text-green">
+                    <i data-lucide="trending-up" class="trend-icon"></i>
+                    <span>Trained Dataset Size</span>
+                </div>
+            </div>
+            
+            <div class="stat-card glass-card">
+                <div class="stat-header">
+                    <span class="stat-label">Average Listing Price</span>
+                    <i data-lucide="coins" class="stat-icon icon-gold"></i>
+                </div>
+                <div class="stat-value" id="stat-avg-price">-</div>
+                <div class="stat-trend text-blue">
+                    <span>EGP Overall Mean</span>
+                </div>
+            </div>
+
+            <div class="stat-card glass-card">
+                <div class="stat-header">
+                    <span class="stat-label">Average Property Size</span>
+                    <i data-lucide="maximize" class="stat-icon icon-purple"></i>
+                </div>
+                <div class="stat-value" id="stat-avg-size">-</div>
+                <div class="stat-trend text-purple">
+                    <span>Square Meters (sqm)</span>
+                </div>
+            </div>
+
+            <div class="stat-card glass-card">
+                <div class="stat-header">
+                    <span class="stat-label">Mean Price per Sqm</span>
+                    <i data-lucide="calculator" class="stat-icon icon-green"></i>
+                </div>
+                <div class="stat-value" id="stat-avg-sqm-price">-</div>
+                <div class="stat-trend text-green">
+                    <span>EGP / Square Meter</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Two Columns Layout: Left = Calculator/Predictor, Right = Insights/Charts -->
+        <div class="dashboard-grid">
+            <!-- Left Column: Valuation Calculator -->
+            <section class="valuation-section glass-card">
+                <div class="section-header">
+                    <i data-lucide="sparkles" class="section-icon text-gold"></i>
+                    <h2 class="section-title">AI Valuation Engine</h2>
+                </div>
+                <p class="section-desc">Enter property details below. Raw inputs are preprocessed, features are engineered, and prices are predicted in real-time by the scikit-learn Pipeline.</p>
+
+                <form id="valuation-form" class="valuation-form">
+                    <!-- Size -->
+                    <div class="form-group full-width">
+                        <label for="size_sqm" class="input-label">
+                            <span>Property Size (sqm)</span>
+                            <span class="value-badge" id="size-val-display">120 sqm</span>
+                        </label>
+                        <div class="range-container">
+                            <input type="range" id="size_sqm" name="size_sqm" min="30" max="1000" value="120" class="input-range">
+                            <div class="range-inputs">
+                                <span class="range-min">30 sqm</span>
+                                <input type="number" id="size_sqm_num" min="30" max="1000" value="120" class="input-number" aria-label="Size in square meters">
+                                <span class="range-max">1000 sqm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Room Configuration -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bedrooms" class="input-label">Bedrooms</label>
+                            <div class="select-wrapper">
+                                <select id="bedrooms" name="bedrooms" class="input-select" required>
+                                    <option value="1">1 Bedroom</option>
+                                    <option value="2">2 Bedrooms</option>
+                                    <option value="3" selected>3 Bedrooms</option>
+                                    <option value="4">4 Bedrooms</option>
+                                    <option value="5">5 Bedrooms</option>
+                                    <option value="6">6 Bedrooms</option>
+                                    <option value="7">7 Bedrooms</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="select-chevron"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bathrooms" class="input-label">Bathrooms</label>
+                            <div class="select-wrapper">
+                                <select id="bathrooms" name="bathrooms" class="input-select" required>
+                                    <option value="1">1 Bathroom</option>
+                                    <option value="2" selected>2 Bathrooms</option>
+                                    <option value="3">3 Bathrooms</option>
+                                    <option value="4">4 Bathrooms</option>
+                                    <option value="5">5 Bathrooms</option>
+                                    <option value="6">6 Bathrooms</option>
+                                    <option value="7">7 Bathrooms</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="select-chevron"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Helper Toggles -->
+                    <div class="form-group checkboxes-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="has_maid_room" name="has_maid_room" class="input-checkbox">
+                            <span class="custom-checkbox"></span>
+                            <span>Includes Maid's Room</span>
+                        </label>
+                    </div>
+
+                    <!-- Location Hierarchy -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="region" class="input-label">Governorate / Region</label>
+                            <div class="select-wrapper">
+                                <select id="region" name="region" class="input-select" required>
+                                    <option value="Cairo" selected>Cairo</option>
+                                    <option value="Giza">Giza</option>
+                                    <option value="Red Sea">Red Sea</option>
+                                    <option value="North Coast">North Coast</option>
+                                    <option value="Alexandria">Alexandria</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="select-chevron"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="city" class="input-label">City / District</label>
+                            <input type="text" id="city" name="city" placeholder="e.g. New Cairo City" class="input-text" value="New Cairo City" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="compound" class="input-label">Compound / Community (Optional)</label>
+                        <input type="text" id="compound" name="compound" placeholder="e.g. Taj City, Beverly Hills, Swan Lake" class="input-text" value="Taj City">
+                    </div>
+
+                    <!-- Property Type & Payment Method -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="type" class="input-label">Property Type</label>
+                            <div class="select-wrapper">
+                                <select id="type" name="type" class="input-select" required>
+                                    <option value="Apartment" selected>Apartment</option>
+                                    <option value="Chalet">Chalet</option>
+                                    <option value="Villa">Villa</option>
+                                    <option value="Townhouse">Townhouse</option>
+                                    <option value="Twin House">Twin House</option>
+                                    <option value="Duplex">Duplex</option>
+                                    <option value="Penthouse">Penthouse</option>
+                                    <option value="iVilla">iVilla</option>
+                                    <option value="Hotel Apartment">Hotel Apartment</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="select-chevron"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="payment_method" class="input-label">Payment Method</label>
+                            <div class="select-wrapper">
+                                <select id="payment_method" name="payment_method" class="input-select" required>
+                                    <option value="Cash" selected>Cash</option>
+                                    <option value="Installments">Installments</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="select-chevron"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Down Payment (Conditional) -->
+                    <div class="form-group full-width" id="down-payment-group">
+                        <label for="down_payment" class="input-label">Down Payment (EGP)</label>
+                        <input type="number" id="down_payment" name="down_payment" placeholder="e.g. 500000" class="input-text" value="0">
+                    </div>
+
+                    <!-- Description for text NLP parsing -->
+                    <div class="form-group full-width">
+                        <label for="description" class="input-label">Property Description (Enables NLP Feature Matching)</label>
+                        <textarea id="description" name="description" placeholder="Describe the property... e.g. Fully finished apartment, swimming pool view, ultra super lux finishes near AUC." class="input-textarea">Fully finished apartment overlooking green areas. Near the main club. Ultra super lux finishes.</textarea>
+                        <div class="nlp-tags">
+                            <span class="nlp-tag" id="tag-finished"><i data-lucide="check" class="tag-check"></i> Finished</span>
+                            <span class="nlp-tag" id="tag-pool"><i data-lucide="check" class="tag-check"></i> Pool</span>
+                            <span class="nlp-tag" id="tag-sea"><i data-lucide="check" class="tag-check"></i> Sea View</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="predict-btn">
+                        <i data-lucide="play" class="btn-icon"></i>
+                        <span>Generate ML Price Valuation</span>
+                    </button>
+                </form>
+
+                <!-- Loading overlay -->
+                <div class="loading-overlay" id="loading-overlay">
+                    <div class="spinner"></div>
+                    <span class="loading-text">Computing ML pipeline valuation...</span>
+                </div>
+
+                <!-- Prediction Output Panel -->
+                <div class="prediction-output-card" id="prediction-output">
+                    <div class="output-header">
+                        <div class="badge green-badge">VALUATION GENERATED</div>
+                        <span class="model-id">HistGradientBoostingRegressor v1.0</span>
+                    </div>
+                    <div class="output-value-container">
+                        <div class="price-val" id="predicted-price">0 EGP</div>
+                        <div class="price-sqm" id="predicted-price-sqm">0 EGP / sqm</div>
+                    </div>
+                    <div class="output-stats-compare">
+                        <p class="comparison-text" id="comparison-text">Evaluating regional parameters...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Interactive Charts & Metrics -->
+            <section class="insights-section">
+                <div class="insights-grid">
+                    <!-- Chart 1: Regional Price Comparison -->
+                    <div class="chart-card glass-card">
+                        <div class="chart-header">
+                            <i data-lucide="bar-chart-2" class="chart-header-icon text-blue"></i>
+                            <h3 class="chart-title">Average Price per Sqm by Region</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="regionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Chart 2: Price Distribution -->
+                    <div class="chart-card glass-card">
+                        <div class="chart-header">
+                            <i data-lucide="pie-chart" class="chart-header-icon text-purple"></i>
+                            <h3 class="chart-title">Market Listing Price Distribution</h3>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="distributionChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Pipeline Architecture Card -->
+                    <div class="pipeline-arch-card glass-card">
+                        <div class="chart-header">
+                            <i data-lucide="git-branch" class="chart-header-icon text-green"></i>
+                            <h3 class="chart-title">Scikit-Learn Pipeline Architecture</h3>
+                        </div>
+                        <div class="pipeline-diagram">
+                            <div class="pipeline-step">
+                                <div class="step-num">1</div>
+                                <div class="step-details">
+                                    <span class="step-name">Raw Input Ingestion</span>
+                                    <span class="step-desc">Accepts completely raw, unformatted dictionaries or JSON payloads</span>
+                                </div>
+                            </div>
+                            <div class="pipeline-step">
+                                <div class="step-num">2</div>
+                                <div class="step-details">
+                                    <span class="step-name">PropertyFeatureExtractor</span>
+                                    <span class="step-desc">Regex cleanups for size & bedrooms; NLP searches on descriptions</span>
+                                </div>
+                            </div>
+                            <div class="pipeline-step">
+                                <div class="step-num">3</div>
+                                <div class="step-details">
+                                    <span class="step-name">ColumnTransformer Processing</span>
+                                    <span class="step-desc">SimpleImputer & StandardScaler (Numerical); OneHotEncoder (Categorical)</span>
+                                </div>
+                            </div>
+                            <div class="pipeline-step">
+                                <div class="step-num">4</div>
+                                <div class="step-details">
+                                    <span class="step-name">TransformedTargetRegressor</span>
+                                    <span class="step-desc">Trains base regressor on log1p scale, inverse maps to original price</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 NileValue AI. Powered by Scikit-Learn & HistGradientBoostingRegressor.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
